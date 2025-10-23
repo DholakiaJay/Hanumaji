@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaino Web Solution</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background-color: #000; 
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 1080px;
+      max-height: 812px;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .video-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.5);
+      transition: opacity 0.3s ease;
+    }
+
+    .play-btn {
+      background-color: #d4af37;
+      color: #000;
+      font-weight: 600;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .play-btn:hover {
+      background-color: #f0d66d;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      .play-btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .video-container {
+        max-width: 100vw;
+        max-height: 100vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="video-container">
+    <video id="mainVideo" src="hanumanji.mp4" poster="logo.png"></video>
+    <div class="video-overlay" id="overlay">
+      <button class="play-btn" id="playBtn">
+        <i class="fa-solid fa-play"></i> Play
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const playBtn = document.getElementById('playBtn');
+    const overlay = document.getElementById('overlay');
+    const video = document.getElementById('mainVideo');
+
+    playBtn.addEventListener('click', () => {
+      video.play();
+      overlay.style.opacity = '0';
+      setTimeout(() => overlay.style.display = 'none', 400);
+    });
+
+    video.addEventListener('pause', () => {
+      overlay.style.display = 'flex';
+      overlay.style.opacity = '1';
+    });
+  </script>
+</body>
+</html>
